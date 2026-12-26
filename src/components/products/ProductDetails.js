@@ -265,7 +265,7 @@ export default function ProductDetails({ product }) {
                   text-sm font-semibold text-neutral-700 transition
                   hover:border-red-300 hover:text-red-500
                   dark:border-neutral-700 dark:text-neutral-300 max-lg:px-2
-                  max-lg:rounded-lg max-lg:border max-lg:text-red-500 max-lg:w-15"
+                  max-lg:rounded-lg max-lg:border-2 max-lg:text-red-500 max-lg:w-15"
               >
                 <Heart size={19} />
                 <span className="max-lg:hidden">Wishlist</span>
