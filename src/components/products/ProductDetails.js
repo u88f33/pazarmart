@@ -253,7 +253,7 @@ export default function ProductDetails({ product }) {
             </div>
 
             <div className="max-lg:p-2 max-lg:inset-x-0 max-lg:fixed max-lg:bottom-0 max-lg:bg-white max-lg:backdrop-blur-xs max-lg:m-4 max-lg:border
-            max-lg:border-neutral-300 max-lg:rounded-lg">
+            max-lg:border-primary max-lg:rounded-lg">
               {/* Action Buttons */}
               <div className="mt-7 flex flex-row gap-3 max-lg:mt-0 max-lg:gap-1">
 
