@@ -17,6 +17,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const metadata = {
+  title: "Pazarmart - Buy Groceries, Crockery and Much more",
+};
+
 export default function RootLayout({ children }) {
 
   return (
