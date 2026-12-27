@@ -27,6 +27,10 @@ const cartSlice = createSlice({
         }
     },
 
+    setCart: (state, action) => {
+      state.items = action.payload;
+    },
+
     // Remove product from cart
     removeFromCart: (state, action) => {
       state.items = state.items.filter(
@@ -59,6 +63,7 @@ export const {
   removeFromCart,
   updateQuantity,
   clearCart,
+  setCart
 } = cartSlice.actions;
 
 export default cartSlice.reducer;

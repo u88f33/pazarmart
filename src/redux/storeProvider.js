@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Provider } from "react-redux";
 import { makeStore } from "./store";
+import CartPersistence from "./CartPersistence";
+
 
 export default function StoreProvider({ children }) {
 
@@ -10,6 +12,7 @@ export default function StoreProvider({ children }) {
 
     return (
         <Provider store={store}>
+            <CartPersistence />
             {children}
         </Provider>
     );
