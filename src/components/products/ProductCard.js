@@ -8,20 +8,29 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
-import { addToCart } from "@/redux/features/cart/cartSlice";
+
+import {
+  addToWishlist,
+  removeFromWishlist,
+} from "@/redux/features/wishlist/wishlistSlice";
 
 
 function ProductCard({ product }) {
 
   const dispatch = useDispatch();
 
-  function handleAddToCart() {
-    dispatch(
-      addToCart({
-        ...product,
-        quantity: 1,
-      })
-    );
+  const isWishlisted = useSelector((state) =>
+    state.wishlist.items.some(
+      (item) => item.id === product.id
+    )
+  );
+
+  function handleWishlist() {
+    if (isWishlisted) {
+      dispatch(removeFromWishlist(product.id));
+    } else {
+      dispatch(addToWishlist(product));
+    }
   }
 
   return (
@@ -44,10 +53,17 @@ function ProductCard({ product }) {
                         {/* Wishlist Button */}
                         <button
                           type="button"
-                          aria-label={`Add ${product.name} to wishlist`}
                           className="absolute right-3 top-3 z-5 flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-700 shadow-sm transition cursor-pointer hover:bg-red-50 hover:text-red-500"
+                          onClick={handleWishlist}
+                          aria-label={
+                              isWishlisted ? "Remove from wishlist" : "Add to wishlist"
+                            }
                         >
-                        <Heart size={18} />
+                        <Heart
+                          size={20}
+                          fill={isWishlisted ? "currentColor" : "none"}
+                          className={isWishlisted ? "text-red-500" : ""}
+                        />
                         </button>
                         <div className="absolute flex inset-0 bg-neutral-900/70 items-center transition duration-200 justify-center w-full invisible group-hover:visible">
                             <Link
