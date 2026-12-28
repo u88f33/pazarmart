@@ -7,6 +7,7 @@ import {
   getProductsByCategory,
 } from "@/lib/api";
 
+
 export default async function ProductsPage({ searchParams }) {
     const { category, sort, minPrice, maxPrice } = await searchParams;
 

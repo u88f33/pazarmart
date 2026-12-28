@@ -12,6 +12,8 @@ import {
   addToFavourites,
   removeFromFavourites,
 } from "@/redux/features/favourites/favouritesSlice";
+import { CiHeart } from "react-icons/ci";
+import { FaHeart } from "react-icons/fa";
 
 
 function ProductCard({ product }) {
@@ -19,16 +21,8 @@ function ProductCard({ product }) {
   const dispatch = useDispatch();
 
   const isFavourite = useSelector( (state) => 
-    state.favourites.items.some( item => String(item.id) === String(product.id) )
+    state.favourites.items.some( item => item.id == product.id )
   );
-
-  let favourites = useSelector( state => state.favourites.items );
-
-  console.log({
-    currentProduct: product.id,
-    favourites: favourites.map( item => item.id ),
-    isFavourite
-  })
 
   
   function handleFavourites() {
@@ -60,12 +54,10 @@ function ProductCard({ product }) {
                           onClick={handleFavourites}
                           className="absolute right-3 top-3 z-1000 cursor-pointer"
                         >
-                          <Heart
-                            size={26}
-                            fill={isFavourite ? "red" : "none"}
-                            color={isFavourite ? "red" : "black"}
-                            stroke={"red"}
-                          />
+                          {
+                            isFavourite ? 
+                            <FaHeart fill="red" stroke="red" size={26} strokeWidth={1.2} /> : <CiHeart fill="none" stroke="red" size={30} strokeWidth={1.2} />
+                          }
                         </button>
                     </div>
                 </div>
