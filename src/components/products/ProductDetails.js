@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useDispatch } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { addToCart } from "@/redux/features/cart/cartSlice"
 
 import {
@@ -18,6 +18,10 @@ import {
   Plus,
 } from "lucide-react";
 import QuantityControl from "./QuantityControl";
+import { 
+  addToFavourites,
+  removeFromFavourites
+} from "@/redux/features/favourites/favouritesSlice";
 
 export default function ProductDetails({ product }) {
   const images = product.images?.length
@@ -54,6 +58,21 @@ export default function ProductDetails({ product }) {
       quantity
     }) )
   }
+
+  const isFavourite = useSelector((state) =>
+    state.favourites.items.some(
+      (item) => item.id === product.id
+    )
+  );
+
+  function handleFavourites() {
+    if (isFavourite) {
+      dispatch(removeFromFavourites(product.id));
+    } else {
+      dispatch(addToFavourites(product));
+    }
+  }
+
 
   return (
     <section className="min-h-screen bg-white py-10 dark:bg-neutral-950">
@@ -260,15 +279,20 @@ export default function ProductDetails({ product }) {
               <button
                 type="button"
                 aria-label="Add to wishlist"
-                className="flex items-center justify-center gap-2
-                  rounded-lg border border-neutral-900 px-6 py-2
-                  text-sm font-semibold text-neutral-700 transition
-                  hover:border-red-300 hover:text-red-500
-                  dark:border-neutral-700 dark:text-neutral-300 max-lg:px-2
-                  max-lg:rounded-lg max-lg:border-2 max-lg:text-red-500 max-lg:w-15"
+                className={`flex items-center justify-center gap-2
+                  rounded-lg border border-red-500900 px-6 py-2
+                  text-sm font-semibold text-neutral-700 transition cursor-pointer
+                  hover:bg-neutral-200 dark:border-neutral-700 dark:text-neutral-300 max-lg:px-2
+                  max-lg:rounded-lg max-lg:border-2 max-lg:text-red-500 max-lg:w-15
+                  ${ isFavourite ? "text-red-500" : "text-neutral-800" }`}
+                  onClick={handleFavourites}
               >
-                <Heart size={19} />
-                <span className="max-lg:hidden">Wishlist</span>
+                <Heart 
+                  size={19}
+                  fill={isFavourite ? "currentColor" : "none"}
+                  className={isFavourite ? "text-red-500" : ""}
+                />
+                <span className="max-lg:hidden">{ isFavourite? "Remove from Favourites" : "Add to Favourites" }</span>
               </button>
 
               <button

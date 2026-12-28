@@ -14,6 +14,7 @@ import {
     User
 } from "lucide-react";
 import InputSearchProducts from "./SearchProducts";
+import { selectFavouritesCount } from "@/redux/features/favourites/favouritesSelectors";
 
 export default function Navbar() {
 
@@ -22,6 +23,7 @@ export default function Navbar() {
 
     // Get cart items from Redux
     const cartItems = useSelector((state) => state.cart.items);
+    const favouriteItemsCount = useSelector( selectFavouritesCount );
 
     // Calculate total cart quantity
     const cartCount = cartItems.reduce(
@@ -83,11 +85,17 @@ export default function Navbar() {
                     <div className="flex shrink-0 items-center gap-4">
 
                         <Link
-                            href="/wishlist"
+                            href="/favourites"
                             aria-label="Wishlist"
-                            className="text-neutral-800 transition-colors dark:text-neutral-200 hover:text-red-700"
+                            className="relative text-neutral-800 transition-colors dark:text-neutral-200 hover:text-red-700"
                         >
                             <Heart size={21} />
+
+                            {favouriteItemsCount > 0 && (
+                                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold text-white">
+                                    {favouriteItemsCount}
+                                </span>
+                            )}
                         </Link>
 
                         <Link

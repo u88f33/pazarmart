@@ -6,23 +6,24 @@ import { useSelector } from "react-redux";
 import { Heart } from "lucide-react";
 import ProductCard from "@/components/products/ProductCard";
 
-import { selectWishlistItems } from "@/redux/features/wishlist/wishlistSelectors";
+import { selectFavouritesItems } from "@/redux/features/favourites/favouritesSelectors";
 
 export default function WishlistPage() {
-  const wishlistItems = useSelector(selectWishlistItems);
+
+  const favouriteItems = useSelector( selectFavouritesItems );
 
   return (
     <>
 
-      <main className="mx-auto min-h-screen max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <main className="container mx-auto min-h-screen justify-center  px-4 py-10 sm:px-6 lg:px-8">
 
         <h1 className="mb-8 text-3xl font-bold">
-          My Wishlist ({wishlistItems.length})
+          Favourites ({favouriteItems.length})
         </h1>
 
-        {wishlistItems.length > 0 ? (
+        {favouriteItems.length > 0 ? (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {wishlistItems.map((product) => (
+            {favouriteItems.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}

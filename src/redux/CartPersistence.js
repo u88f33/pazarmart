@@ -18,7 +18,7 @@ export default function CartPersistence() {
   useEffect(() => {
     try {
       // Get Cart Items from localStorage.
-      const savedCart = localStorage.getItem("pazarmart-cart");
+      const savedCart = localStorage.getItem("guest-cart");
 
       // Check if the [pazarmart-cart] is stored.
       if ( savedCart ) {
@@ -45,7 +45,7 @@ export default function CartPersistence() {
 
     try {
       localStorage.setItem(
-        "pazarmart-cart",
+        "guest-cart",
         JSON.stringify(cartItems)
       );
     } catch ( err ) {

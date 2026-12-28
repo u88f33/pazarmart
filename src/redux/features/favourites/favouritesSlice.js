@@ -5,13 +5,13 @@ const initialState = {
   items: [],
 };
 
-const wishlistSlice = createSlice({
-  name: "wishlist",
+const favouritesSlice = createSlice({
+  name: "favourites",
   initialState,
 
   reducers: {
     // Add product to wishlist
-    addToWishlist: (state, action) => {
+    addToFavourites: (state, action) => {
       const product = action.payload;
 
       const exists = state.items.some(
@@ -24,29 +24,29 @@ const wishlistSlice = createSlice({
     },
 
     // Remove product from wishlist
-    removeFromWishlist: (state, action) => {
+    removeFromFavourites: (state, action) => {
       state.items = state.items.filter(
         (item) => item.id !== action.payload
       );
     },
 
     // Clear wishlist
-    clearWishlist: (state) => {
+    clearFavourites: (state) => {
       state.items = [];
     },
 
     // Restore wishlist from localStorage
-    setWishlist: (state, action) => {
+    setFavourites: (state, action) => {
       state.items = action.payload;
     },
   },
 });
 
 export const {
-  addToWishlist,
-  removeFromWishlist,
-  clearWishlist,
-  setWishlist,
-} = wishlistSlice.actions;
+  addToFavourites,
+  removeFromFavourites,
+  clearFavourites,
+  setFavourites,
+} = favouritesSlice.actions;
 
-export default wishlistSlice.reducer;
+export default favouritesSlice.reducer;

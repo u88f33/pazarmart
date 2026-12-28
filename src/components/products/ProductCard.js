@@ -2,34 +2,40 @@
 
 import {
     Heart,
-    ShoppingCart,
-    View
+    ShoppingCart
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 
 import {
-  addToWishlist,
-  removeFromWishlist,
-} from "@/redux/features/wishlist/wishlistSlice";
+  addToFavourites,
+  removeFromFavourites,
+} from "@/redux/features/favourites/favouritesSlice";
 
 
 function ProductCard({ product }) {
 
   const dispatch = useDispatch();
 
-  const isWishlisted = useSelector((state) =>
-    state.wishlist.items.some(
-      (item) => item.id === product.id
-    )
+  const isFavourite = useSelector( (state) => 
+    state.favourites.items.some( item => String(item.id) === String(product.id) )
   );
 
-  function handleWishlist() {
-    if (isWishlisted) {
-      dispatch(removeFromWishlist(product.id));
+  let favourites = useSelector( state => state.favourites.items );
+
+  console.log({
+    currentProduct: product.id,
+    favourites: favourites.map( item => item.id ),
+    isFavourite
+  })
+
+  
+  function handleFavourites() {
+    if (isFavourite) {
+      dispatch(removeFromFavourites(product.id));
     } else {
-      dispatch(addToWishlist(product));
+      dispatch(addToFavourites(product));
     }
   }
 
@@ -49,30 +55,18 @@ function ProductCard({ product }) {
                           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
                           className="object-cover transition duration-500 group-hover:scale-105"
                         />
-
-                        {/* Wishlist Button */}
                         <button
                           type="button"
-                          className="absolute right-3 top-3 z-5 flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-700 shadow-sm transition cursor-pointer hover:bg-red-50 hover:text-red-500"
-                          onClick={handleWishlist}
-                          aria-label={
-                              isWishlisted ? "Remove from wishlist" : "Add to wishlist"
-                            }
+                          onClick={handleFavourites}
+                          className="absolute right-3 top-3 z-1000 cursor-pointer"
                         >
-                        <Heart
-                          size={20}
-                          fill={isWishlisted ? "currentColor" : "none"}
-                          className={isWishlisted ? "text-red-500" : ""}
-                        />
+                          <Heart
+                            size={26}
+                            fill={isFavourite ? "red" : "none"}
+                            color={isFavourite ? "red" : "black"}
+                            stroke={"red"}
+                          />
                         </button>
-                        <div className="absolute flex inset-0 bg-neutral-900/70 items-center transition duration-200 justify-center w-full invisible group-hover:visible">
-                            <Link
-                              href={`/products/${product.id}`} 
-                              className="bg-white px-4 py-2 text-sm font-medium rounded-xl hover:bg-blue-600 hover:text-white duration-200 cursor-pointer"
-                            >
-                            View Details
-                            </Link>
-                        </div>
                     </div>
                 </div>
 
