@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import PaymentMethod from "./PaymentMethod";
 
 export default function CheckoutForm() {
   const [formData, setFormData] = useState({
@@ -12,6 +13,7 @@ export default function CheckoutForm() {
     city: "",
     nearestLandmark: "",
     postalCode: "",
+    paymentMethod: "cod"
   });
 
   function handleChange(e) {
@@ -149,6 +151,11 @@ export default function CheckoutForm() {
             className="w-full rounded-lg border border-neutral-300 bg-transparent px-4 py-3 outline-none focus:border-primary dark:border-neutral-500 dark:text-white"
           />
         </div>
+
+        <PaymentMethod 
+          formData={formData}
+          handleChange={handleChange}
+        />
 
       </div>
 
