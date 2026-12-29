@@ -10,6 +10,7 @@ import {
   selectCartItems,
   selectCartSubtotal,
 } from "@/redux/features/cart/cartSelectors";
+import Image from "next/image";
 
 export default function CheckoutPage() {
   const cartItems = useSelector(selectCartItems);
@@ -57,61 +58,53 @@ export default function CheckoutPage() {
             </div>
 
             {/* Order Summary */}
-            <div className="h-fit rounded-xl border border-neutral-200 p-5 dark:border-primary dark:shadow-sm dark:shadow-primary">
+            <div className="space-y-5">
 
-              <h2 className="mb-5 text-xl font-bold dark:text-white">
-                Your Order
-              </h2>
-
-              <div className="space-y-4">
-
-                {cartItems.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex justify-between gap-4 text-sm"
-                  >
-                    <span className="text-neutral-500 dark:text-white">
-                      {item.title} × {item.quantity}
-                    </span>
-
-                    <span className="font-medium dark:text-white">
-                      Rs. {(item.price * item.quantity).toFixed(2)}
-                    </span>
-                  </div>
-                ))}
-
+              <div className="mb-6 border-b border-primary py-4 dark:text-white">
+                <div className="flex justify-between text-xl">
+                  <span className="font-bold dark:text-white">Total Items: </span>
+                  <span>{ cartItems.length }</span>
+                </div>
               </div>
 
-              <div className="mt-5 space-y-3 border-t border-neutral-200 pt-5 dark:border-primary">
+              {cartItems.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex items-center gap-3"
+                >
 
-                <div className="flex justify-between">
-                  <span className="text-neutral-500 dark:text-white">
-                    Subtotal
-                  </span>
+                  <div className="relative h-16 w-16 shrink-0 rounded-lg bg-neutral-100 dark:bg-neutral-300">
+                    <Image
+                      src={item.thumbnail}
+                      alt={item.title}
+                      width={22}
+                      height={22}
+                      className="h-full w-full rounded-lg object-contain p-2"
+                    />
+                  </div>
 
-                  <span className="dark:text-white">
-                    Rs. {subtotal.toFixed(2)}
-                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="truncate text-md font-medium dark:text-white">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-1 text-xs text-neutral-500 dark:text-white">
+                      Quantity: {item.quantity}
+                    </p>
+                  </div>
+
+                  <p className="text-md font-semibold dark:text-white">
+                    ${(item.price * item.quantity).toFixed(2)}
+                  </p>
+
                 </div>
+              ))}
 
-                <div className="flex justify-between">
-                  <span className="text-neutral-500 dark:text-white">
-                    Shipping
-                  </span>
-
-                  <span className="text-green-600 dark:text-white">
-                    Free
-                  </span>
+              <div className="mb-6 border-t border-primary py-4">
+                <div className="flex justify-between text-xl">
+                  <span className="font-bold dark:text-white">Price: </span>
+                  <span className="dark:text-white">{ subtotal }</span>
                 </div>
-
-                <div className="flex justify-between border-t border-neutral-200 pt-4 font-bold dark:border-primary dark:text-white">
-                  <span>Total</span>
-
-                  <span>
-                    Rs. {subtotal.toFixed(2)}
-                  </span>
-                </div>
-
               </div>
 
             </div>

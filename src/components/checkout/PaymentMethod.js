@@ -10,7 +10,7 @@ function PaymentMethod({
   return (
     <div className="sm:col-span-2">
 
-        <h3 className="mb-4 text-lg font-semibold">
+        <h3 className="mb-4 text-lg font-semibold dark:text-white">
             Payment Method
         </h3>
 
