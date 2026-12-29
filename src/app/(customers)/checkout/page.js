@@ -82,7 +82,7 @@ export default function CheckoutPage() {
 
               </div>
 
-              <div className="mt-5 space-y-3 border-t border-neutral-200 pt-5 dark:border-neutral-800">
+              <div className="mt-5 space-y-3 border-t border-neutral-200 pt-5 dark:border-primary">
 
                 <div className="flex justify-between">
                   <span className="text-neutral-500 dark:text-white">
@@ -104,7 +104,7 @@ export default function CheckoutPage() {
                   </span>
                 </div>
 
-                <div className="flex justify-between border-t border-neutral-200 pt-4 font-bold dark:border-neutral-800 dark:text-white">
+                <div className="flex justify-between border-t border-neutral-200 pt-4 font-bold dark:border-primary dark:text-white">
                   <span>Total</span>
 
                   <span>

@@ -13,11 +13,11 @@ export default function WishlistPage() {
   const favouriteItems = useSelector( selectFavouritesItems );
 
   return (
-    <>
+    <div className="dark:bg-neutral-800">
 
       <main className="container mx-auto min-h-screen justify-center px-4 py-10 sm:px-6 lg:px-8 dark:bg-neutral-800">
 
-        <h1 className="mb-8 text-3xl font-bold">
+        <h1 className="mb-8 text-3xl font-bold dark:text-white">
           Favourites ({favouriteItems.length})
         </h1>
 
@@ -57,6 +57,6 @@ export default function WishlistPage() {
         )}
 
       </main>
-    </>
+    </div>
   );
 }

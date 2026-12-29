@@ -41,8 +41,8 @@ export default function CartSummary() {
                 </div>
 
                 <div className="mt-4 flex justify-between pt-4 dark:border-neutral-800 max-md:pt-2 max-md:mt-0 max-md:inline-flex max-md:flex-col dark:text-white">
-                    <span className="font-bold">
-                    <i className="text-primary">Total</i>
+                    <span className="font-bold text-xl">
+                    Total
                     </span>
 
                     <span className="text-xl font-bold">
