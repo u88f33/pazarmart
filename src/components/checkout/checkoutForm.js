@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import PaymentMethod from "./PaymentMethod";
+import { useRouter } from "next/navigation";
 
 export default function CheckoutForm() {
   const [formData, setFormData] = useState({
@@ -16,6 +17,11 @@ export default function CheckoutForm() {
     paymentMethod: "cod"
   });
 
+  const router = useRouter();
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
   function handleChange(e) {
     const { name, value } = e.target;
 
@@ -25,13 +31,53 @@ export default function CheckoutForm() {
     }));
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
+async function handleSubmit(e) {
+  e.preventDefault();
 
-    console.log("Customer Information:", formData);
+  if (isSubmitting) return;
 
-    // Order placement will be implemented in Task 25.
+  setIsSubmitting(true);
+  setError("");
+
+  try {
+    const response = await fetch("/api/guest-orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        customer: {
+          fullName: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          address: formData.address,
+          city: formData.city,
+          postalCode: formData.postalCode,
+        },
+
+        items: cartItems.map((item) => ({
+          productId: item.id,
+          quantity: item.quantity,
+        })),
+
+        paymentMethod: formData.paymentMethod,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to place order.");
+    }
+
+    // Redirect to order confirmation
+    router.push(`/order-confirmation/${data.orderId}`);
+  } catch (error) {
+    setError(error.message);
+  } finally {
+    setIsSubmitting(false);
   }
+}
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
