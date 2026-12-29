@@ -16,6 +16,10 @@ export default function CheckoutPage() {
   const cartItems = useSelector(selectCartItems);
   const subtotal = useSelector(selectCartSubtotal);
 
+  const shipping = subtotal >= 100 ? 0 : 10;
+
+  const total = subtotal + shipping;
+
   return (
     <div className="dark:bg-neutral-800">
       <main className="container mx-auto min-h-screen px-4 py-10 sm:px-6 lg:px-8 dark:bg-neutral-800">
@@ -60,10 +64,17 @@ export default function CheckoutPage() {
             {/* Order Summary */}
             <div className="space-y-5">
 
-              <div className="mb-6 border-b border-primary py-4 dark:text-white">
+              <div className="border-b border-primary py-4 dark:text-white">
                 <div className="flex justify-between text-xl">
                   <span className="font-bold dark:text-white">Total Items: </span>
                   <span>{ cartItems.length }</span>
+                </div>
+              </div>
+
+              <div className="border-b border-primary pb-4 dark:text-white">
+                <div className="flex justify-between text-xl">
+                  <span className="font-bold dark:text-white">Shipping: </span>
+                  <span>{ shipping }</span>
                 </div>
               </div>
 
@@ -103,7 +114,7 @@ export default function CheckoutPage() {
               <div className="mb-6 border-t border-primary py-4">
                 <div className="flex justify-between text-xl">
                   <span className="font-bold dark:text-white">Price: </span>
-                  <span className="dark:text-white">{ subtotal }</span>
+                  <span className="dark:text-white">{ total.toFixed(2) }</span>
                 </div>
               </div>
 
