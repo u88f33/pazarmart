@@ -189,11 +189,11 @@ export default function ProductDetails({ product }) {
             <div className="mt-6 flex items-center gap-3">
 
               <span className="text-3xl font-bold text-primary">
-                ${product.price}
+                Rs. {product.price}
               </span>
 
               <span className="text-lg text-neutral-400 line-through">
-                ${oldPrice}
+                Rs. {oldPrice}
               </span>
 
               <span className="rounded-md bg-red-50 px-2 py-1

@@ -134,7 +134,7 @@ export default function CategoriesFilter({
                                     id="category-filter"
                                     value={selectedCategory}
                                     onChange={handleCategoryChange}
-                                    className="w-full cursor-pointer appearance-none rounded-lg border border-neutral-300 bg-white px-4 py-1.5 pr-10 text-sm text-neutral-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-neutral-600 dark:bg-neutral-900 dark:text-white"
+                                    className="w-full cursor-pointer appearance-none rounded-lg border border-neutral-300 bg-white px-4 py-1.5 pr-10 text-sm text-neutral-800 outline-none transition focus:border-primary focus:ring-2 focus:ring-blue-500/20 dark:border-neutral-300 dark:bg-neutral-800 dark:text-white"
                                 >
                                     <option value="">All Products</option>
 
@@ -164,7 +164,7 @@ export default function CategoriesFilter({
                             </label>
                             <button
                                 onClick={() => setShowSortMenu(prev => !prev)}
-                                className="flex relative w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-1.5 text-sm font-medium text-neutral-800 transition hover:border-blue-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
+                                className="flex relative w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-1.5 text-sm font-medium text-neutral-800 transition hover:border-primary dark:border-neutral-300 dark:bg-neutral-800 dark:text-white"
                             >
                                 <ArrowUpDown size={18} className="text-blue-600" />
                                 Price
@@ -210,44 +210,44 @@ export default function CategoriesFilter({
                         setCategory(selectedCategory);
                         setShowSidebar(true);
                     }}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-blue-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-primary dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                 >
-                    <Filter size={18} className="text-blue-600" />
+                    <Filter size={18} className="text-primary" />
                     Filter
                 </button>
 
-                <div className="relative flex-1 z-30">
+                <div className="relative flex-1 z-500">
 
                     <button
                         onClick={() => setShowSortMenu(prev => !prev)}
-                        className="flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-blue-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
+                        className="flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-primary dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                     >
-                        <ArrowUpDown size={18} className="text-blue-600" />
+                        <ArrowUpDown size={18} className="text-primary" />
                         Sort
                         <ChevronDown size={16} />
                     </button>
 
                     {/** Mobile Sort by Price Option */}
                     {showSortMenu && (
-                        <div className="absolute z-2 right-0 top-full mt-2 w-52 overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-lg dark:border-neutral-700 dark:bg-neutral-800">
+                        <div className="absolute right-0 top-full mt-2 w-52 overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-lg dark:border-neutral-300 dark:bg-neutral-800">
 
                             {sortOptions.map((option) => (
                                 <button
                                     key={option.value}
                                     onClick={() => handleSort(option.value)}
-                                    className="flex w-full items-center justify-between px-4 py-3 text-left text-sm text-neutral-700 transition hover:bg-blue-50 dark:text-neutral-200 dark:hover:bg-neutral-700"
+                                    className="flex w-full items-center justify-between px-4 py-3 text-left text-sm text-neutral-700 transition hover:bg-blue-50 dark:white dark:hover:bg-neutral-800"
                                 >
                                     {option.label}
 
                                     {selectedSort === option.value && (
-                                        <Check size={17} className="text-blue-600" />
+                                        <Check size={17} className="text-primary" />
                                     )}
                                 </button>
                             ))}
 
                             <button
                                 onClick={() => handleSort("")}
-                                className="w-full border-t border-neutral-200 px-4 py-3 text-left text-sm text-blue-600 hover:bg-blue-50 dark:border-neutral-700 dark:hover:bg-neutral-700"
+                                className="w-full border-t border-neutral-200 px-4 py-3 text-left text-sm text-primary hover:bg-blue-50 dark:border-neutral-700 dark:hover:bg-neutral-700"
                             >
                                 Clear sorting
                             </button>

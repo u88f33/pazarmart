@@ -14,39 +14,39 @@ export default function CartSummary() {
   const subtotal = useSelector(selectCartSubtotal);
 
   return (
-    <div className="border bg-white rounded-lg border-neutral-200 p-5 dark:border-neutral-800 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0">
+    <div className="border bg-white rounded-lg border-neutral-200 p-5 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 dark:bg-neutral-800 dark:border-neutral-300">
 
-        <h2 className="text-xl font-bold max-md:border-b max-md:border-b-neutral-500 mb-2 py-2">
+        <h2 className="text-xl font-bold max-md:border-b max-md:border-b-neutral-500 mb-2 py-2 dark:text-white">
         Order Summary
         </h2>
 
         <div className="max-md:grid max-md:grid-cols-12 max-md:gap-4">
             <div className="max-md:col-span-4">
-                <div className="mt-5 flex justify-between text-sm max-md:hidden">
-                    <span className="text-neutral-500">
+                <div className="mt-5 flex justify-between text-sm max-md:hidden text-secondary dark:text-white">
+                    <span>
                     Total Items
                     </span>
 
                     <span>{totalQuantity}</span>
                 </div>
 
-                <div className="mt-4 flex justify-between max-md:hidden max-md:mt-2">
+                <div className="mt-4 flex justify-between max-md:hidden max-md:mt-2 dark:text-white">
                     <span className="font-medium">
                     Subtotal
                     </span>
 
                     <span className="font-semibold">
-                    ${subtotal.toFixed(2)}
+                    Rs. {subtotal.toFixed(2)}
                     </span>
                 </div>
 
-                <div className="mt-4 flex justify-between pt-4 dark:border-neutral-800 max-md:pt-2 max-md:mt-0 max-md:inline-flex max-md:flex-col">
+                <div className="mt-4 flex justify-between pt-4 dark:border-neutral-800 max-md:pt-2 max-md:mt-0 max-md:inline-flex max-md:flex-col dark:text-white">
                     <span className="font-bold">
                     <i className="text-primary">Total</i>
                     </span>
 
                     <span className="text-xl font-bold">
-                    ${subtotal.toFixed(2)}
+                    Rs. {subtotal.toFixed(2)}
                     </span>
                 </div>
             </div>
@@ -61,7 +61,7 @@ export default function CartSummary() {
 
                 <Link
                     href="/products"
-                    className="mt-3 block text-center text-sm text-neutral-500 hover:text-orange-700 max-md:hidden"
+                    className="mt-3 block text-center text-sm text-neutral-500 hover:text-orange-700 max-md:hidden dark:text-white"
                 >
                     Continue Shopping
                 </Link>

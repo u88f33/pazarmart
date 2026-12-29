@@ -14,34 +14,34 @@ export default function CartPage() {
   const cartItems = useSelector(selectCartItems);
 
   return (
-    <>
+    <div className="dark:bg-neutral-800">
 
       <main className="container mx-auto min-h-screen px-5 py-10 sm:px-6 lg:px-8">
 
-        <h1 className="mb-4 text-2xl font-bold">
+        <h1 className="mb-4 text-2xl font-bold dark:text-white">
           Shopping Cart
         </h1>
 
         {cartItems.length === 0 ? (
 
-          <div className="flex min-h-[400px] flex-col items-center justify-center text-center">
+          <div className="flex min-h-100 flex-col items-center justify-center text-center">
 
             <ShoppingBag
               size={64}
               className="mb-5 text-neutral-400"
             />
 
-            <h2 className="text-2xl font-bold">
+            <h2 className="text-2xl font-bold dark:text-white">
               Your cart is empty
             </h2>
 
-            <p className="mt-2 text-neutral-500">
+            <p className="mt-2 text-neutral-500 dark:text-white">
               Looks like you have not added any products yet.
             </p>
 
             <Link
               href="/products"
-              className="mt-6 rounded-lg bg-blue-600 px-6 py-3 text-white hover:bg-blue-700"
+              className="mt-6 rounded-lg bg-primary px-6 py-3 text-white hover:bg-primary"
             >
               Start Shopping
             </Link>
@@ -74,6 +74,6 @@ export default function CartPage() {
         )}
 
       </main>
-    </>
+    </div>
   );
 }

@@ -36,7 +36,7 @@ export default function CartItem({ item }) {
   }
 
   return (
-    <div className="flex gap-4 border-b border-neutral-200 py-5 dark:border-neutral-800 sm:flex-row sm:items-center">
+    <div className="flex gap-4 border-b border-neutral-200 py-5 dark:border-neutral-800 sm:flex-row sm:items-center dark:border-primary">
 
       {/* Product Image */}
       <div className="relative size-16 self-center shrink-0 rounded-lg bg-neutral-100 p-2 dark:bg-neutral-800 md:size-29">
@@ -51,18 +51,22 @@ export default function CartItem({ item }) {
 
     {/* Product Information */}
     <div className="w-full">
-        <h3 className="font-semibold mb-2">
+        <h3 className="font-semibold mb-2 dark:text-white">
             {item.title}
         </h3>
 
         <div className="flex justify-between">
             {/* Item Subtotal */}
             <div className="flex flex-col font-semibold sm:w-70">
-                <span><i className="text-primary">Subtotal:</i> Rs. {(item.price * item.quantity).toFixed(2)}</span>
-                <span><i className="text-primary">Qty: </i>{ item.quantity }</span>
+                <div className="inline-flex gap-2">
+                  <span><i className="text-primary">Subtotal: </i></span><span className="dark:text-white"> Rs. {(item.price * item.quantity).toFixed(2)}</span>
+                </div>
+                <div>
+                  <span><i className="text-primary">Qty: </i></span><span className="dark:text-white">{ item.quantity }</span>
+                </div>
             </div>
 
-            <p className="mt-1 text-sm text-neutral-500">
+            <p className="mt-1 text-sm text-neutral-500 dark:text-white">
                 Rs. {item.price.toFixed(2)}
             </p>
         </div>
@@ -72,19 +76,19 @@ export default function CartItem({ item }) {
                 <button
                 onClick={decreaseQuantity}
                 disabled={item.quantity <= 1}
-                className="rounded-lg border border-neutral-300 p-2 disabled:opacity-40 dark:border-neutral-700"
+                className="rounded-lg border border-neutral-300 p-2 cursor-pointer disabled:opacity-40 dark:border-neutral-300 dark:text-white"
                 >
                 <Minus size={16} />
                 </button>
 
-                <span className="min-w-6 text-center font-medium">
+                <span className="min-w-6 text-center font-medium dark:text-white">
                 {item.quantity}
                 </span>
 
                 <button
                 onClick={increaseQuantity}
                 disabled={item.quantity >= item.stock}
-                className="rounded-lg border border-neutral-300 p-2 disabled:opacity-40 dark:border-neutral-700"
+                className="rounded-lg border border-neutral-300 p-2 cursor-pointer disabled:opacity-40 dark:border-neutral-300 dark:text-white"
                 >
                 <Plus size={16} />
                 </button>

@@ -21,7 +21,7 @@ function MobileFilterSidebar({
 
     return (
 
-        <div className="fixed inset-0 z-300 sm:hidden">
+        <div className="fixed inset-0 z-1000 sm:hidden">
 
             {/* Overlay */}
             <div
@@ -42,7 +42,7 @@ function MobileFilterSidebar({
                     <button
                         onClick={() => setShowSidebar(false)}
                         aria-label="Close filter sidebar"
-                        className="rounded-lg p-2 text-neutral-500 transition hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                        className="rounded-lg p-2 text-neutral-500 transition hover:bg-neutral-100 dark:text-white dark:hover:bg-neutral-800"
                     >
                         <X size={22} />
                     </button>
@@ -65,7 +65,7 @@ function MobileFilterSidebar({
                                 id="mobile-category-filter"
                                 value={category}
                                 onChange={(event) => setCategory(event.target.value)}
-                                className="w-full cursor-pointer appearance-none rounded-lg border border-neutral-300 bg-white px-4 py-3 pr-10 text-sm text-neutral-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
+                                className="w-full cursor-pointer appearance-none rounded-lg border border-neutral-300 bg-white px-4 py-3 pr-10 text-sm text-neutral-800 outline-none focus:border-primary focus:ring-2 focus:ring-blue-500/20 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                             >
                                 <option value={''}>All Products</option>
 
@@ -99,7 +99,7 @@ function MobileFilterSidebar({
                                 placeholder="Min price"
                                 value={minPrice}
                                 onChange={(e) => ( Number(e.target.value) > -1 )? setMinPrice(e.target.value) : setMinPrice("")}
-                                className="w-full rounded-lg border text-sm border-neutral-300 bg-transparent px-3 py-1.5 outline-none focus:border-blue-500 dark:border-neutral-700"
+                                className="w-full rounded-lg border text-sm border-neutral-300 bg-transparent px-3 py-1.5 outline-none focus:border-primary dark:border-neutral-700 dark:text-white"
                             />
 
                             <input
@@ -108,7 +108,7 @@ function MobileFilterSidebar({
                                 placeholder="Max price"
                                 value={maxPrice}
                                 onChange={(e) => ( Number(e.target.value) > -1 )? setMaxPrice(e.target.value) : setMaxPrice("")}
-                                className="w-full text-sm rounded-lg border border-neutral-300 bg-transparent px-3 py-1.5 outline-none focus:border-blue-500 dark:border-neutral-700"
+                                className="w-full text-sm rounded-lg border border-neutral-300 bg-transparent px-3 py-1.5 outline-none focus:border-primary dark:border-neutral-700"
                             />
                         </div>
                     </div>

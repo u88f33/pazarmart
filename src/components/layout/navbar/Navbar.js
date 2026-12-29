@@ -38,7 +38,7 @@ export default function Navbar() {
     ];
 
     return (
-        <header className="min-w-full sticky top-0 z-50 bg-white text-neutral-200 md:px-6 border-b border-neutral-400 dark:bg-neutral-800">
+        <header className="min-w-full sticky top-0 z-50 bg-white text-neutral-200 px-4 border-b border-neutral-400 dark:bg-neutral-800">
 
             <div className="container mx-auto">
 
@@ -76,8 +76,8 @@ export default function Navbar() {
 
                     {/* Desktop Search */}
                     <InputSearchProducts
-                        formContainerClasses={`hidden relative max-w-md flex-1 items-center rounded-full border border-neutral-200 bg-neutral-50 px-4 focus-within:border-blue-500 sm:flex`}
-                        inputClasses={`w-full px-3 py-2.5 text-black text-sm outline-none`}
+                        formContainerClasses={`hidden relative max-w-md flex-1 items-center rounded-full border border-neutral-200 bg-neutral-50 px-4 dark:bg-neutral-800 focus-within:border-blue-500 sm:flex`}
+                        inputClasses={`w-full px-3 py-2.5 text-black text-sm outline-none dark:text-white`}
                         searchListClasses={`w-100 overflow-y-auto bg-neutral-50 max-h-120 rounded-lg absolute top-full left-0 mt-1 max-sm:hidden`}
                     />
 
@@ -142,7 +142,7 @@ export default function Navbar() {
                             {isMenuOpen ? (
                                 <X size={24} className="p-0.5 bg-red-500 text-white rounded border-0" />
                             ) : (
-                                <Menu size={24} />
+                                <Menu size={24} className="dark:text-white" />
                             )}
                         </button>
 
@@ -151,8 +151,8 @@ export default function Navbar() {
 
                 {/* Mobile Search */}
                 <InputSearchProducts
-                    formContainerClasses={`top-0 mb-3 flex items-center rounded-full border border-neutral-200 bg-neutral-50 px-4 mx-2 ${ mobileSearchOpen ? "flex":"hidden" }`}
-                    inputClasses={`w-full bg-transparent px-3 py-2.5 text-sm outline-none text-black`}
+                    formContainerClasses={`top-0 mb-3 flex items-center rounded-full border border-neutral-200 bg-neutral-50 px-4 mx-2 dark:bg-neutral-800 ${ mobileSearchOpen ? "flex":"hidden" }`}
+                    inputClasses={`w-full bg-transparent px-3 py-2.5 text-sm outline-none text-secondary dark:text-white`}
                     searchListClasses={`w-full overflow-y-auto border border-neutral-300 bg-white max-h-120 absolute top-full left-0 sm:hidden`}
                 />
 

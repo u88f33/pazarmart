@@ -59,7 +59,7 @@ export default function PriceFilter() {
 
   return (
     <div className="space-x-2 col-span-2">
-      <h3 className="text-sm font-medium text-neutral-700 mb-3">Filter by Price</h3>
+      <h3 className="text-sm font-medium text-neutral-700 mb-3 dark:text-white">Filter by Price</h3>
 
       <div className="flex items-start gap-3">
         <input
@@ -68,7 +68,7 @@ export default function PriceFilter() {
           placeholder="Min price"
           value={minPrice}
           onChange={(e) => ( Number(e.target.value) > -1 )? setMinPrice(e.target.value) : setMinPrice("")}
-          className="w-full rounded-lg border text-sm border-neutral-300 bg-transparent px-3 py-1.5 outline-none focus:border-blue-500 dark:border-neutral-700"
+          className="w-full rounded-lg border text-sm border-neutral-300 bg-transparent px-3 py-1.5 outline-none focus:border-primary dark:border-neutral-300 dark:text-white"
         />
 
         <input
@@ -77,20 +77,20 @@ export default function PriceFilter() {
           placeholder="Max price"
           value={maxPrice}
           onChange={(e) => ( Number(e.target.value) > -1 )? setMaxPrice(e.target.value) : setMaxPrice("")}
-          className="w-full text-sm rounded-lg border border-neutral-300 bg-transparent px-3 py-1.5 outline-none focus:border-blue-500 dark:border-neutral-700"
+          className="w-full text-sm rounded-lg border border-neutral-300 bg-transparent px-3 py-1.5 outline-none focus:border-primary dark:border-neutral-300 dark:text-white"
         />
 
         <div className="flex items-start gap-3">
             <button
             onClick={handleApplyFilter}
-            className="flex-1 rounded-lg text-sm bg-blue-600 px-4 py-1.5 text-white hover:bg-blue-700"
+            className="flex-1 rounded-lg text-sm bg-primary px-4 py-1.5 text-white cursor-pointer hover:bg-orange-700"
             >
             Apply
             </button>
 
             <button
             onClick={handleReset}
-            className="rounded-lg border text-sm border-neutral-300 px-4 py-1.5 dark:border-neutral-700"
+            className="rounded-lg border text-sm border-neutral-300 px-4 py-1.5 cursor-pointer dark:border-neutral-100 dark:text-white dark:hover:bg-neutral-700"
             >
             Reset
             </button>

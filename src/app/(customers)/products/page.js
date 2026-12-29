@@ -58,16 +58,16 @@ export default async function ProductsPage({ searchParams }) {
     }
 
   return (
-    <>
-      <main className="mx-auto min-h-screen container px-4 py-10 sm:px-6 lg:px-8">
+    <div className="dark:bg-neutral-800">
+      <main className="mx-auto min-h-screen container px-4 py-10 sm:px-6 lg:px-8 dark:bg-neutral-800">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold">
+          <h1 className="text-3xl font-bold dark:bg-neutral-800 dark:text-white">
             {category
               ? category.replaceAll("-", " ").replace(/\b\w/g, char => char.toUpperCase())
               : "All Products"}
           </h1>
 
-          <p className="mt-2 text-sm text-neutral-500">
+          <p className="mt-2 text-sm text-neutral-500 dark:bg-neutral-800 dark:text-white">
             {products.length} products found
           </p>
         </div>
@@ -99,6 +99,6 @@ export default async function ProductsPage({ searchParams }) {
           </div>
         )}
       </main>
-    </>
+    </div>
   );
 }

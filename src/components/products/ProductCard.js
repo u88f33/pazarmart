@@ -52,7 +52,7 @@ function ProductCard({ product }) {
                         <button
                           type="button"
                           onClick={handleFavourites}
-                          className="absolute right-3 top-3 z-1000 cursor-pointer"
+                          className="absolute right-3 top-3 cursor-pointer"
                         >
                           {
                             isFavourite ? 
