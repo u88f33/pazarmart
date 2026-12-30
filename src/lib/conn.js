@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const ATLAS_URI = process.env.MONGODB_ATLAS_URI;
@@ -24,6 +23,11 @@ export default async function connectDB() {
             try {
                 console.log("Connecting to MongoDB Atlas...");
 
+                if (ATLAS_URI) {
+                    throw new Error("Database Error: Something went Wrong...");
+                }
+
+
                 const connection = await mongoose.connect(
                     ATLAS_URI,
                     { serverSelectionTimeoutMS: 5000 }
@@ -41,6 +45,11 @@ export default async function connectDB() {
 
                 // Try local MongoDB
                 try {
+
+                    if (LOCAL_URI) {
+                        throw new Error("Database Error: Something went Wrong...");
+                    }
+
                     const connection = await mongoose.connect(
                         LOCAL_URI,
                         { serverSelectionTimeoutMS: 5000 }

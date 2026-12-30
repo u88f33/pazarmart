@@ -121,13 +121,13 @@ export default function Navbar() {
                         </button>
 
 
-                        <Link
+                        {/* <Link
                             href="/account"
                             aria-label="Wishlist"
                             className="text-neutral-700 transition-colors dark:text-neutral-200 hover:text-primary"
                         >
                             <User size={21} className="mr-2" />
-                        </Link>
+                        </Link> */}
 
                         <ThemeToggle classes="max-sm:hidden" />
 
