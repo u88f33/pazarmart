@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 import { connectDB } from "@/lib/conn";
 import Guest from "@/models/Guest";
+import { sanitizeText } from "@/lib/sanitize";
 
 export async function POST(request) {
   try {
@@ -112,24 +113,24 @@ export async function POST(request) {
     // Connect to MongoDB
     await connectDB();
 
-    // Save guest order
-    const order = await Guest.create({
-      fullName: customer.fullName.trim(),
+    const sanitizedCustomer = {
+      fullName: sanitizeText(customer.fullName),
       email: customer.email.trim().toLowerCase(),
       phone: customer.phone.trim(),
-      address: customer.address.trim(),
-      city: customer.city.trim(),
-      nearestLandmark: customer.nearestLandmark.trim(),
-      postalCode: customer.postalCode.trim(),
+      address: sanitizeText(customer.address),
+      city: sanitizeText(customer.city),
+      nearestLandmark: sanitizeText(customer.nearestLandmark),
+      postalCode: sanitizeText(customer.postalCode)
+    };
 
+    // Save guest order
+    const order = await Guest.create({
+      ...sanitizedCustomer,
       items: verifiedItems,
-
       subtotal,
       shipping,
       total,
-
       paymentMethod,
-
       orderStatus: "pending",
       paymentStatus: "pending",
     });

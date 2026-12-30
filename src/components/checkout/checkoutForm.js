@@ -48,13 +48,13 @@ export default function CheckoutForm({ cartItems }) {
         },
         body: JSON.stringify({
           customer: {
-            fullName: sanitizeText( formData.fullName ),
+            fullName: formData.fullName,
             email: formData.email,
-            phone: sanitizeText( formData.phone ),
-            address: sanitizeText( formData.address ),
-            city: sanitizeText( formData.city ),
-            nearestLandmark: sanitizeText( formData.nearestLandmark ),
-            postalCode: sanitizeText( formData.postalCode ),
+            phone: formData.phone,
+            address: formData.address,
+            city: formData.city,
+            nearestLandmark: formData.nearestLandmark,
+            postalCode: formData.postalCode,
           },
 
           items: cartItems.map((item) => ({
@@ -220,10 +220,10 @@ export default function CheckoutForm({ cartItems }) {
       >
         { 
           isSubmitting? 
-          <span className="inline-flex gap-2">
+          <span className="inline-flex gap-3 items-center justify-between">
             Placing Order {" "}
             <svg
-              className="h-4 w-4 animate-spin text-white"
+              className="h-6 w-6 animate-spin text-white"
               viewBox="0 0 50 50"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
