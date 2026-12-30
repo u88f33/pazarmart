@@ -23,10 +23,6 @@ export default async function connectDB() {
             try {
                 console.log("Connecting to MongoDB Atlas...");
 
-                if (ATLAS_URI) {
-                    throw new Error("Database Error: Something went Wrong...");
-                }
-
 
                 const connection = await mongoose.connect(
                     ATLAS_URI,
@@ -39,6 +35,7 @@ export default async function connectDB() {
 
             } catch (atlasError) {
                 console.log("Atlas unavailable. Trying local MongoDB...");
+                console.log( atlasError );
 
                 // Clean up failed connection attempt
                 await mongoose.disconnect();
