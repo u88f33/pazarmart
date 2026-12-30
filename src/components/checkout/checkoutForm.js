@@ -3,6 +3,8 @@
 import { useState } from "react";
 import PaymentMethod from "./PaymentMethod";
 import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import { clearCart } from "@/redux/features/cart/cartSlice";
 
 export default function CheckoutForm({ cartItems }) {
   const [formData, setFormData] = useState({
@@ -17,6 +19,7 @@ export default function CheckoutForm({ cartItems }) {
   });
 
   const router = useRouter();
+  const dispatch = useDispatch();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -69,6 +72,8 @@ export default function CheckoutForm({ cartItems }) {
       if (!response.ok) {
         throw new Error(data.message || "Failed to place order.");
       }
+
+      dispatch( clearCart() );
 
       // Redirect to order confirmation
       router.push(`/order-confirmation/${data.orderId}`);
@@ -232,16 +237,16 @@ export default function CheckoutForm({ cartItems }) {
                 cy="25"
                 r="20"
                 stroke="currentColor"
-                stroke-width="5"
+                strokeWidth="5"
               />
               <circle
                 cx="25"
                 cy="25"
                 r="20"
                 stroke="currentColor"
-                stroke-width="5"
-                stroke-linecap="round"
-                stroke-dasharray="31.4 94.2"
+                strokeWidth="5"
+                strokeLinecap="round"
+                strokeDasharray="31.4 94.2"
               />
             </svg>
           </span> : 
