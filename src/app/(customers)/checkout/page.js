@@ -58,7 +58,7 @@ export default function CheckoutPage() {
 
             {/* Customer Information */}
             <div className="rounded-xl border border-neutral-300 p-5 dark:border-primary lg:col-span-2">
-              <CheckoutForm />
+              <CheckoutForm cartItems={cartItems} />
             </div>
 
             {/* Order Summary */}

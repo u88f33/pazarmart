@@ -4,8 +4,9 @@
 import { useState } from "react";
 import PaymentMethod from "./PaymentMethod";
 import { useRouter } from "next/navigation";
+import { sanitizeText } from "@/lib/sanitize";
 
-export default function CheckoutForm() {
+export default function CheckoutForm({ cartItems }) {
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -31,53 +32,54 @@ export default function CheckoutForm() {
     }));
   }
 
-async function handleSubmit(e) {
-  e.preventDefault();
+  async function handleSubmit(e) {
+    e.preventDefault();
 
-  if (isSubmitting) return;
+    if (isSubmitting) return;
 
-  setIsSubmitting(true);
-  setError("");
+    setIsSubmitting(true);
+    setError("");
 
-  try {
-    const response = await fetch("/api/guest-orders", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        customer: {
-          fullName: formData.fullName,
-          email: formData.email,
-          phone: formData.phone,
-          address: formData.address,
-          city: formData.city,
-          postalCode: formData.postalCode,
+    try {
+      const response = await fetch("/api/guest-orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
+        body: JSON.stringify({
+          customer: {
+            fullName: sanitizeText( formData.fullName ),
+            email: formData.email,
+            phone: sanitizeText( formData.phone ),
+            address: sanitizeText( formData.address ),
+            city: sanitizeText( formData.city ),
+            nearestLandmark: sanitizeText( formData.nearestLandmark ),
+            postalCode: sanitizeText( formData.postalCode ),
+          },
 
-        items: cartItems.map((item) => ({
-          productId: item.id,
-          quantity: item.quantity,
-        })),
+          items: cartItems.map((item) => ({
+            productId: item.id,
+            quantity: item.quantity,
+          })),
 
-        paymentMethod: formData.paymentMethod,
-      }),
-    });
+          paymentMethod: formData.paymentMethod,
+        }),
+      });
 
-    const data = await response.json();
+      const data = await response.json();
 
-    if (!response.ok) {
-      throw new Error(data.message || "Failed to place order.");
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to place order.");
+      }
+
+      // Redirect to order confirmation
+      router.push(`/order-confirmation/${data.orderId}`);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setIsSubmitting(false);
     }
-
-    // Redirect to order confirmation
-    router.push(`/order-confirmation/${data.orderId}`);
-  } catch (error) {
-    setError(error.message);
-  } finally {
-    setIsSubmitting(false);
   }
-}
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -205,11 +207,48 @@ async function handleSubmit(e) {
 
       </div>
 
+      {error && (
+        <p className="rounded-lg p-5 bg-red-800 text-md text-neutral-100 font-bold">
+          {error}
+        </p>
+      )}
+
       <button
         type="submit"
+        disabled={ isSubmitting }
         className="rounded-lg bg-primary px-6 py-3 font-medium text-white transition cursor-pointer hover:bg-orange-700 dark:text-white"
       >
-        Continue to Order
+        { 
+          isSubmitting? 
+          <span className="inline-flex gap-2">
+            Placing Order {" "}
+            <svg
+              className="h-4 w-4 animate-spin text-white"
+              viewBox="0 0 50 50"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                className="opacity-20"
+                cx="25"
+                cy="25"
+                r="20"
+                stroke="currentColor"
+                stroke-width="5"
+              />
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+                stroke="currentColor"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-dasharray="31.4 94.2"
+              />
+            </svg>
+          </span> : 
+          "ُPlace Order" 
+        }
       </button>
 
     </form>

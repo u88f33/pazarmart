@@ -1,7 +1,7 @@
 
 import { NextResponse } from "next/server";
 
-import { connectDB } from "@/lib/mongodb";
+import { connectDB } from "@/lib/conn";
 import Guest from "@/models/Guest";
 
 export async function POST(request) {
@@ -13,11 +13,9 @@ export async function POST(request) {
     // Validate customer information
     if (
       !customer?.fullName?.trim() ||
-      !customer?.email?.trim() ||
       !customer?.phone?.trim() ||
       !customer?.address?.trim() ||
-      !customer?.city?.trim() ||
-      !customer?.postalCode?.trim()
+      !customer?.city?.trim()
     ) {
       return NextResponse.json(
         { message: "Please provide all customer information." },
@@ -121,6 +119,7 @@ export async function POST(request) {
       phone: customer.phone.trim(),
       address: customer.address.trim(),
       city: customer.city.trim(),
+      nearestLandmark: customer.nearestLandmark.trim(),
       postalCode: customer.postalCode.trim(),
 
       items: verifiedItems,

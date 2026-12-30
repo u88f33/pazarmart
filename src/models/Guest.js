@@ -61,9 +61,14 @@ const guestSchema = new mongoose.Schema(
       required: true,
     },
 
+    nearestLandmark: {
+      type: String,
+      default: ""
+    },
+
     postalCode: {
       type: String,
-      required: true,
+      default: ""
     },
 
     // Order information
