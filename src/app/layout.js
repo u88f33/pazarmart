@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/navbar/Navbar";
 import { useSelector } from "react-redux";
 import ThemeProvider from "@/context/theme/ThemeProvider";
 import Footer from "@/components/layout/footer/Footer";
+import LoadingScreen from "./loading";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +30,7 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col dark:bg-neutral-800">
-        <Suspense fallback={"Loading..."}>
+        <Suspense fallback={<LoadingScreen />}>
           <ThemeProvider>
             <StoreProvider>
               <Navbar />

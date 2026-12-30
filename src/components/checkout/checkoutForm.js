@@ -1,10 +1,8 @@
-
 "use client";
 
 import { useState } from "react";
 import PaymentMethod from "./PaymentMethod";
 import { useRouter } from "next/navigation";
-import { sanitizeText } from "@/lib/sanitize";
 
 export default function CheckoutForm({ cartItems }) {
   const [formData, setFormData] = useState({

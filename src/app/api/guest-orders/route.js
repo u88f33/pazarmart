@@ -1,7 +1,7 @@
 
 import { NextResponse } from "next/server";
 
-import { connectDB } from "@/lib/conn";
+import connectDB from "@/lib/conn";
 import Guest from "@/models/Guest";
 import { sanitizeText } from "@/lib/sanitize";
 
