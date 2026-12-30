@@ -42,20 +42,6 @@ const categories = [
         href: "/products?category=mobile-accessories",
         image: "/media/images/categories/smartphones.jpg",
     },
-    {
-        id: 6,
-        name: "CPU",
-        description: "Essential tech accessories",
-        href: "/products?category=mobile-accessories",
-        image: "/media/images/categories/smartphones.jpg",
-    },
-    {
-        id: 7,
-        name: "Motherboards",
-        description: "Essential tech accessories",
-        href: "/products?category=mobile-accessories",
-        image: "/media/images/categories/smartphones.jpg",
-    },
 ];
 
 export default function Categories() {
